@@ -1,0 +1,126 @@
+version: '3.8'
+
+services:
+  user_service:
+    build:
+        context: ./UserService
+        dockerfile: Dockerfile
+    container_name: "UserService"
+    ports:  
+      - "5000:80"
+    depends_on:
+      - db_service
+    volumes:
+      - user_data:/app/data
+    networks:
+      - smart_room_network 
+    restart: unless-stopped    
+  room_service:      
+    build:
+        context: ./RoomService
+        dockerfile: Dockerfile
+    container_name: "RoomService"
+    ports:  
+      - "5001:80"
+    depends_on:
+      - db_service
+    volumes:
+      - room_data:/app/data
+    networks:
+      - smart_room_network
+    restart: unless-stopped
+  booking_service:      
+    build:
+        context: ./BookingService
+        dockerfile: Dockerfile
+    container_name: "BookingService"
+    ports:  
+      - "5002:80"
+    depends_on:
+      - db_service
+    volumes:
+      - booking_data:/app/data
+    networks:
+      - smart_room_network
+    restart: unless-stopped
+  review_service:      
+    build:
+        context: ./ReviewService
+        dockerfile: Dockerfile
+    container_name: "ReviewService"
+    ports:  
+      - "5003:80"
+    depends_on:
+      - db_service
+    volumes:
+      - review_data:/app/data
+    networks:
+      - smart_room_network
+    restart: unless-stopped    
+        
+        
+  db_service:
+    image: postgres:15
+    container_name: "DBService"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: fastdb
+    ports:
+      - "5434:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - smart_room_network
+    restart: unless-stopped      
+  nginx:
+    image: "nginx:alpine"
+    volumes:
+      - ./nginx.dev.conf:/etc/nginx/nginx.dev.conf:ro
+    ports:
+      - "5004:80"
+    depends_on:
+        - user_service
+        - room_service
+        - booking_service
+        - review_service
+    networks:     
+        - smart_room_network
+    restart: unless-stopped    
+ 
+
+volumes:      
+    user_data:
+    room_data:
+    booking_data:
+    review_data:
+    db_data:
+networks:      
+    smart_room_network:
+      driver: "bridge"
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
