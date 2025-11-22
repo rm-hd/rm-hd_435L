@@ -1,0 +1,42 @@
+###
+POST http://localhost:8000/api/v1/users/register
+Content-Type: application/json
+
+{
+  "full_name": "John Doe2",
+  "username": "johndoe2",
+  "email": "reem2@gmail.com",
+  "password": "Secure123!"
+
+}
+
+<> 2025-11-21T192152.404.html
+<> 2025-11-21T192145.500.txt
+###
+POST http://localhost:8000/api/v1/users/login
+Content-Type: application/json
+
+{
+  "username": "johndoe2",
+  "password": "Secure123!"
+}
+
+
+###
+PUT http://localhost:8000/api/v1/users/update
+Content-Type: application/json
+
+{
+  "full_name": "reem hamdar",
+  "username": "rm-hm",
+  "email": "reem@gmail.com",
+  "password": "NewSecurePass456!",
+  "is_active": true
+}
+
+<> 2025-11-21T192117.405.html
+<> 2025-11-21T192112.500.txt
+
+
+
+
